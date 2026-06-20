@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deva Systems | Landing Pages de Alta Conversão & Design Premium</title>
+    <meta name="description" content="Desenvolvimento Front-End especializado em Landing Pages e Páginas de Vendas que convertem visitantes em clientes.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#050505',
+                        darkCard: '#0D0D0D',
+                        lightBg: '#F9FAFB',
+                        lightCard: '#FFFFFF',
+                        brandBlue: '#2563EB',
+                        brandCyan: '#06B6D4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Ajuste de scroll para compensar o menu fixo */
+        .section-padding {
+            scroll-margin-top: 5rem;
+        }
+
+        /* Estilização da barra de rolagem */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        .dark ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #1A1A1A; }
+
+        /* Efeitos de Hover Premium */
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Gradientes Dinâmicos */
+        .gradient-highlight {
+            background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Transição de Tema Suave */
+        body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-slate-700 dark:bg-darkBg dark:text-neutral-300 font-sans selection:bg-brandCyan/20 selection:text-brandCyan">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-white/5" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brandBlue to-brandCyan p-[1px] transition-transform group-hover:scale-110">
+                    <div class="w-full h-full bg-white dark:bg-darkBg rounded-[7px] flex items-center justify-center">
+                        <i data-lucide="layout-template" class="w-4 h-4 text-brandCyan"></i>
+                    </div>
+                </div>
+                <span class="text-sm font-bold tracking-widest text-slate-900 dark:text-white uppercase">Deva Systems</span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#sobre" class="text-xs font-semibold uppercase tracking-wider hover:text-brandCyan transition-colors">Sobre</a>
+                <a href="#servicos" class="text-xs font-semibold uppercase tracking-wider hover:text-brandCyan transition-colors">Serviços</a>
+                <a href="#portfolio" class="text-xs font-semibold uppercase tracking-wider hover:text-brandCyan transition-colors">Portfólio</a>
+                <a href="#processo" class="text-xs font-semibold uppercase tracking-wider hover:text-brandCyan transition-colors">Processo</a>
+            </div>
+
+            <!-- Ações -->
+            <div class="flex items-center gap-4">
+                <!-- Botão de Tema -->
+                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-brandCyan transition-all" title="Alternar Tema">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block text-brandCyan"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden text-brandCyan"></i>
+                </button>
+
+                <a href="https://wa.me/5571999611721" target="_blank" class="hidden md:block px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-slate-900 dark:bg-white text-white dark:text-black hover:opacity-90 transition-all">
+                    Orçamento
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div class="hidden md:hidden absolute top-16 left-0 w-full bg-white dark:bg-darkBg border-b border-slate-200 dark:border-white/5 p-6 shadow-xl" id="mobile-menu">
+            <div class="flex flex-col gap-5">
+                <a href="#sobre" class="text-xs font-bold uppercase tracking-wider py-2">Sobre</a>
+                <a href="#servicos" class="text-xs font-bold uppercase tracking-wider py-2">Serviços</a>
+                <a href="#portfolio" class="text-xs font-bold uppercase tracking-wider py-2">Portfólio</a>
+                <a href="#processo" class="text-xs font-bold uppercase tracking-wider py-2">Processo</a>
+                <a href="https://wa.me/5571999611721" target="_blank" class="w-full text-center bg-brandBlue text-white py-3 rounded-lg text-xs font-bold uppercase">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-[95vh] flex items-center justify-center pt-20">
+        <!-- Glow de fundo (apenas Dark Mode) -->
+        <div class="absolute w-[400px] h-[400px] rounded-full bg-brandCyan/10 blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none hidden dark:block"></div>
+
+        <div class="max-w-4xl mx-auto px-6 z-10 text-center flex flex-col items-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-[0.2em] text-brandCyan mb-8">
+                Design & Desenvolvimento Front-End
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-8 leading-[1.1] text-slate-900 dark:text-white">
+                Transformamos o seu produto em uma
+                <span class="block gradient-highlight mt-2 italic">experiência digital de elite.</span>
+            </h1>
+
+            <p class="text-slate-500 dark:text-neutral-400 text-base sm:text-lg max-w-2xl mb-12 font-light leading-relaxed">
+                Desenvolvemos Landing Pages de alta conversão e interfaces modernas que destacam sua marca e aceleram seus resultados.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+                <a href="https://wa.me/5571999611721?text=Olá!%20Gostaria%20de%20falar%20sobre%20meu%20projeto." class="w-full sm:w-auto px-10 py-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-slate-900 dark:bg-white dark:text-black hover:scale-105 transition-all shadow-xl shadow-brandBlue/10">
+                    Solicitar Orçamento
+                </a>
+                <a href="#portfolio" class="w-full sm:w-auto px-10 py-4 rounded-xl text-xs font-bold uppercase tracking-wider border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 transition-all text-slate-900 dark:text-white">
+                    Ver Portfólio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="py-24 border-t border-slate-200 dark:border-white/5 section-padding">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <span class="text-[10px] font-black tracking-[0.3em] text-brandCyan uppercase">Expertise</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-4 mb-8">A solução visual que o seu negócio precisa.</h2>
+                    <p class="mb-6 leading-relaxed">A <strong>Deva Systems</strong> nasceu para preencher a lacuna entre o design amador e as grandes agências inacessíveis. Focamos no que realmente importa: <strong>Front-End impecável.</strong></p>
+                    <p class="leading-relaxed">Não somos apenas desenvolvedores; somos estrategistas visuais. Criamos páginas rápidas, responsivas e visualmente impactantes que guiam o seu cliente diretamente para a conversão.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-white/5 bento-card">
+                        <i data-lucide="zap" class="text-brandCyan mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Velocidade</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-neutral-500 uppercase tracking-wider">Performance nota 100</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-white/5 bento-card">
+                        <i data-lucide="smartphone" class="text-brandCyan mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Responsivo</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-neutral-500 uppercase tracking-wider">Foco total em Mobile</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-white/5 bento-card">
+                        <i data-lucide="shield-check" class="text-brandCyan mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Confiança</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-neutral-500 uppercase tracking-wider">Design Profissional</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-white/5 bento-card">
+                        <i data-lucide="target" class="text-brandCyan mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-2">Conversão</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-neutral-500 uppercase tracking-wider">Foco em Vendas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-24 border-t border-slate-200 dark:border-white/5 section-padding">
+        <div class="max-w-5xl mx-auto px-6 text-center mb-16">
+            <span class="text-[10px] font-black tracking-[0.3em] text-brandCyan uppercase">O que fazemos</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-4">Nossas Soluções</h2>
+        </div>
+        <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 bg-white dark:bg-darkCard border border-slate-200 dark:border-white/5 rounded-3xl bento-card shadow-sm">
+                <i data-lucide="rocket" class="text-brandCyan mb-6 w-8 h-8"></i>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Landing Pages</h3>
+                <p class="text-sm font-light leading-relaxed">Páginas de alta performance para campanhas de tráfego pago, focadas em transformar cliques em vendas.</p>
+            </div>
+            <div class="p-8 bg-white dark:bg-darkCard border border-slate-200 dark:border-white/5 rounded-3xl bento-card shadow-sm">
+                <i data-lucide="palette" class="text-brandCyan mb-6 w-8 h-8"></i>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Páginas de Vendas</h3>
+                <p class="text-sm font-light leading-relaxed">Estruturação visual persuasiva para infoprodutos e serviços premium que exigem uma apresentação de elite.</p>
+            </div>
+            <div class="p-8 bg-white dark:bg-darkCard border border-slate-200 dark:border-white/5 rounded-3xl bento-card shadow-sm">
+                <i data-lucide="globe" class="text-brandCyan mb-6 w-8 h-8"></i>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Institucionais</h3>
+                <p class="text-sm font-light leading-relaxed">Websites modernos para empresas que desejam transmitir autoridade e profissionalismo no ambiente digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="py-24 border-t border-slate-200 dark:border-white/5 section-padding bg-slate-50/50 dark:bg-transparent">
+        <div class="max-w-5xl mx-auto px-6 text-center mb-16">
+            <span class="text-[10px] font-black tracking-[0.3em] text-brandCyan uppercase">Portfólio</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-4">Modelos de Referência</h2>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Sushi -->
+            <div class="group bg-white dark:bg-darkCard border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-lg bento-card">
+                <div class="relative h-48 overflow-hidden bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" alt="Sushi House" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                    <div class="absolute top-4 left-4 bg-brandCyan text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ativo</div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Sasa Sushi House</h3>
+                    <p class="text-xs text-slate-500 mb-6">Cardápio digital moderno e interativo.</p>
+                    <a href="https://tinyurl.com/ssasushihouse" target="_blank" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brandCyan hover:underline">
+                        Explorar Template <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Arquitetura -->
+            <div class="group bg-white dark:bg-darkCard border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-lg bento-card">
+                <div class="relative h-48 overflow-hidden bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Arquitetura" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                    <div class="absolute top-4 left-4 bg-brandCyan text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Ativo</div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Maison Nova</h3>
+                    <p class="text-xs text-slate-500 mb-6">Página institucional de arquitetura de luxo.</p>
+                    <a href="https://lucadevay.github.io/maison-nova-1/" target="_blank" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brandCyan hover:underline">
+                        Explorar Template <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- E-commerce -->
+            <div class="group bg-white dark:bg-darkCard border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-lg bento-card opacity-80">
+                <div class="relative h-48 overflow-hidden bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Loja" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">D'Noir Minimal</h3>
+                    <p class="text-xs text-slate-500 mb-6">Template focado em moda e vestuário.</p>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Exemplo Conceitual</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section id="processo" class="py-24 border-t border-slate-200 dark:border-white/5 section-padding">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[10px] font-black tracking-[0.3em] text-brandCyan uppercase">Workflow</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-4">Como trabalhamos</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                    <div class="text-2xl font-black text-brandCyan/20 mb-4">01</div>
+                    <h4 class="font-bold mb-2 text-slate-900 dark:text-white">Briefing</h4>
+                    <p class="text-xs font-light">Entendemos o seu público e os seus objetivos de negócio.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                    <div class="text-2xl font-black text-brandCyan/20 mb-4">02</div>
+                    <h4 class="font-bold mb-2 text-slate-900 dark:text-white">Design</h4>
+                    <p class="text-xs font-light">Criamos um protótipo visual focado na experiência do usuário.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                    <div class="text-2xl font-black text-brandCyan/20 mb-4">03</div>
+                    <h4 class="font-bold mb-2 text-slate-900 dark:text-white">Desenvolvimento</h4>
+                    <p class="text-xs font-light">Transformamos o design em código Front-End de alta performance.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                    <div class="text-2xl font-black text-brandCyan/20 mb-4">04</div>
+                    <h4 class="font-bold mb-2 text-slate-900 dark:text-white">Lançamento</h4>
+                    <p class="text-xs font-light">Publicamos o seu site pronto para receber visitas e converter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">Vamos colocar a sua página no ar?</h2>
+            <p class="text-slate-500 text-sm mb-10 max-w-md mx-auto">Solicite um orçamento personalizado para o seu projeto hoje mesmo.</p>
+            <a href="https://wa.me/5571999611721" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-emerald-500 text-white rounded-full font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20">
+                Chamar no WhatsApp <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </a>
+            
+            <div class="mt-20 pt-8 border-t border-slate-200 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-6">
+                <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-slate-400">Deva Systems &copy; 2026</span>
+                <div class="flex gap-8">
+                    <a href="#inicio" class="text-[10px] uppercase font-bold tracking-widest hover:text-brandCyan">Voltar ao Topo</a>
+                    <a href="https://wa.me/5571999611721" target="_blank" class="text-[10px] uppercase font-bold tracking-widest hover:text-brandCyan">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão de WhatsApp Flutuante -->
+    <a href="https://wa.me/5571999611721" target="_blank" class="fixed bottom-6 right-6 p-4 bg-emerald-500 text-white rounded-full shadow-2xl z-40 hover:scale-110 transition-transform active:scale-95" title="Fale Comigo">
+        <i data-lucide="message-square" class="w-6 h-6"></i>
+    </a>
+
+    <script>
+        // Inicializar Ícones
+        lucide.createIcons();
+
+        // Alternador de Tema
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            // Salvar preferência
+            const isDark = htmlElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Carregar preferência de tema ao iniciar
+        if (localStorage.getItem('theme') === 'light') {
+            htmlElement.classList.remove('dark');
+        }
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar no link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
